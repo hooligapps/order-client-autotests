@@ -1,4 +1,4 @@
-BUILD_URL=https://unity-origin.dirtyleague.com/orden-dev/
+BUILD_URL=
 AUTOTEST_QUERY=
 PLAYWRIGHT_HEADLESS=1
 PLAYWRIGHT_BROWSER_CONSOLE_LIVE=0

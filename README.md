@@ -33,7 +33,13 @@ The project can run fully inside Docker using the official Playwright image.
 ```bash
 cp .env.example .env
 docker compose build
-docker compose run --rm smoke
+docker compose run --rm bootstrap
+```
+
+When running the image directly, pass the build URL as `BUILD_URL`:
+
+```bash
+docker run --rm -e BUILD_URL="https://stage.example.com/build/" order-client-autotests:local
 ```
 
 Recommended Docker command for the full tutorial flow:
