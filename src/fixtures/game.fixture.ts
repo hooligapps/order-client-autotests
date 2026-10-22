@@ -249,6 +249,23 @@ export class GameSession {
       waitUntil: "domcontentloaded"
     });
     this.logKeyPoint("domcontentloaded");
+
+    await this.page.addStyleTag({
+      content: `
+        .game-footer,
+        .game-build-info {
+          display: none !important;
+        }
+      `
+    });
+
+    const canvasRect = await this.page.locator("canvas").boundingBox();
+    if (canvasRect) {
+      this.logKeyPoint(
+        `canvas x=${canvasRect.x.toFixed(0)} y=${canvasRect.y.toFixed(0)} `
+        + `width=${canvasRect.width.toFixed(0)} height=${canvasRect.height.toFixed(0)}`
+      );
+    }
   }
 
   async waitReady(): Promise<void> {
