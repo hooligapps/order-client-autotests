@@ -250,13 +250,11 @@ export class GameSession {
     });
     this.logKeyPoint("domcontentloaded");
 
-    await this.page.addStyleTag({
-      content: `
-        .game-footer,
-        .game-build-info {
-          display: none !important;
-        }
-      `
+    await this.page.evaluate(() => {
+      const gameWindow = window as Window & {
+        showFooterAd?: (userId: string, naMode: boolean) => void;
+      };
+      gameWindow.showFooterAd = () => undefined;
     });
 
     const canvasRect = await this.page.locator("canvas").boundingBox();
