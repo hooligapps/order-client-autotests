@@ -45,6 +45,18 @@ export async function attachAutotestSnapshot(
     attachOnSuccess?: boolean;
   }
 ): Promise<void> {
+  const messages = diagnostics?.consoleMessages ?? [];
+  const version = messages.map(({ text }) => text.match(/^\s*Version:\s*(\d+\.\d+\.\d+(?:[-+][\w.-]+)?)\s*$/)?.[1]).find(Boolean);
+  const buildTime = messages.map(({ text }) => text.match(/^\s*Build time:\s*(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?::\d{2})?Z)\s*$/)?.[1]).find(Boolean);
+
+  testInfo.annotations.push({ type: "Client version", description: version ?? "not captured" });
+  testInfo.annotations.push({ type: "Client build time", description: buildTime ?? "not captured" });
+
+  await testInfo.attach("client-build.txt", {
+    body: `Version: ${version ?? "not captured"}\nBuild time: ${buildTime ?? "not captured"}\n`,
+    contentType: "text/plain"
+  });
+
   const shouldAttachDiagnostics =
     options?.attachOnSuccess || testInfo.status !== testInfo.expectedStatus;
 
