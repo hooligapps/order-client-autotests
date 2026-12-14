@@ -832,6 +832,7 @@ export class GameSession {
 
 export const test = base.extend<{ game: GameSession }>({
   game: async ({ page }, use, testInfo) => {
+    const startTime = new Date();
     const game = new GameSession(page);
     game.setKeyPointPrefix(testInfo.title);
     game.trackRuntimeDiagnostics(testInfo, {
@@ -840,7 +841,8 @@ export const test = base.extend<{ game: GameSession }>({
     });
     await use(game);
     await attachAutotestSnapshot(page, testInfo, game.getPageDiagnostics(), {
-      attachOnSuccess: env.browserLogsOnSuccess
+      attachOnSuccess: env.browserLogsOnSuccess,
+      startTime
     });
   }
 });

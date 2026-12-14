@@ -256,7 +256,8 @@ Every run writes:
 - `test-results/artifacts/`
   - screenshots, traces, and videos according to Playwright config
 
-Each test using the game fixture includes the client version and build time as
+Each test using the game fixture includes the client version, build time, and
+test start time in UTC as
 report annotations and in the `client-build.txt` attachment, including on
 success. The values come from the browser console; `not captured` means the
 corresponding message was not observed.
